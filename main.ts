@@ -124,7 +124,7 @@ await runBot({
       else if (!banked.has(mint) && ratio >= 15000n) {
         sellBps = 4000n; // +50%: bank 40%, free-ride the rest
         banked.add(mint);
-      } else if (ratio <= 8900n) sellBps = 10000n; // -11% hard stop-loss
+      } else if (ratio <= 8950n) sellBps = 10000n; // -10.5% hard stop-loss: cut a touch earlier, rug tape moves fast
       else if (peak >= 14000n && ratio * 100n <= peak * 82n) sellBps = 10000n; // trail -18%
       else if (recent.net < -(SOL * 3n) / 5n && ratio < 11500n) sellBps = 10000n; // dump tape
       else if (age > 1400) sellBps = 10000n; // time stop
